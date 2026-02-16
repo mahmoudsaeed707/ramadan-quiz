@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي المعلومات الدينية</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  direction: rtl;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.container {
+  max-width: 500px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.start-btn {
+  background: green;
+  color: white;
+}
+
+.option-btn {
+  background: #eee;
+}
+
+.result-box {
+  font-size: 20px;
+  margin-top: 20px;
+}
+.share-btn {
+  background: #1877f2;
+  color: white;
+}
+.whatsapp-btn {
+  background: #25d366;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🕌 تحدي المعلومات الدينية</h2>
+
+<div id="quiz-box">
+<button class="start-btn" onclick="startQuiz()">ابدأ التحدي</button>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+{
+q: "كم عدد سور القرآن الكريم؟",
+options: ["110","112","114","116"],
+answer: "114"
+},
+{
+q: "كم عدد أركان الإيمان؟",
+options: ["4","5","6","7"],
+answer: "6"
+},
+{
+q: "من هو أول شهيد في الإسلام؟",
+options: ["سمية بنت خياط","حمزة","مصعب","بلال"],
+answer: "سمية بنت خياط"
+},
+{
+q: "كم عدد أبناء الرسول ﷺ؟",
+options: ["5","6","7","8"],
+answer: "7"
+},
+{
+q: "كم عدد أمهات المؤمنين؟",
+options: ["9","10","11","12"],
+answer: "11"
+},
+{
+q: "القرآن نزل خلال كم سنة؟",
+options: ["20","21","23","25"],
+answer: "23"
+},
+{
+q: "في أي سورة تم تحويل القبلة؟",
+options: ["البقرة","آل عمران","النساء","التوبة"],
+answer: "البقرة"
+},
+{
+q: "ما هي سورة التوديع؟",
+options: ["النصر","الفتح","التوبة","الصف"],
+answer: "النصر"
+},
+{
+q: "من هو الصحابي الذي لم يصلِّ أي صلاة؟",
+options: ["الأصيرم","سعد","البراء","الأرقم"],
+answer: "الأصيرم"
+},
+{
+q: "في أي غزوة استشهد مصعب بن عمير؟",
+options: ["بدر","أحد","الخندق","حنين"],
+answer: "أحد"
+}
+];
+
+let current = 0;
+let score = 0;
+
+function startQuiz(){
+current = 0;
+score = 0;
+showQuestion();
+}
+
+function showQuestion(){
+let quizBox = document.getElementById("quiz-box");
+let q = questions[current];
+
+let html = "<h3>" + q.q + "</h3>";
+
+q.options.forEach(option => {
+html += `<button class="option-btn" onclick="selectAnswer('${option}')">${option}</button>`;
+});
+
+quizBox.innerHTML = html;
+}
+
+function selectAnswer(option){
+if(option === questions[current].answer){
+score++;
+}
+
+current++;
+
+if(current < questions.length){
+showQuestion();
+} else {
+showResult();
+}
+}
+
+function showResult(){
+let quizBox = document.getElementById("quiz-box");
+
+let resultText = "أجبت بشكل صحيح على " + score + " من 10 🎉";
+
+let pageUrl = window.location.href;
+let shareText = "نتيجتي في تحدي المعلومات الدينية: " + score + "/10 🔥 جرب التحدي أنت كمان 👇 " + pageUrl;
+
+quizBox.innerHTML = `
+<div class="result-box">${resultText}</div>
+
+<button class="share-btn" onclick="shareFacebook('${shareText}')">مشاركة على فيسبوك</button>
+
+<button class="whatsapp-btn" onclick="shareWhatsApp('${shareText}')">مشاركة على واتساب</button>
+
+<button onclick="startQuiz()">إعادة المحاولة</button>
+`;
+}
+
+function shareFacebook(text){
+window.open("https://www.facebook.com/sharer/sharer.php?u=" + window.location.href);
+}
+
+function shareWhatsApp(text){
+window.open("https://wa.me/?text=" + encodeURIComponent(text));
+}
+
+</script>
+
+</body>
+</html>
